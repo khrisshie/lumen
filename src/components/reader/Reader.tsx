@@ -17,7 +17,8 @@ import { SelectionMenu } from "./SelectionMenu";
 
 const ZOOMS = [0.6, 0.75, 0.9, 1, 1.15, 1.3, 1.5, 1.75, 2];
 
-const ZOOM_KEY = "lumen.zoom";
+// v2: 100% was rescaled to the old 115%, so old saved levels no longer mean the same size.
+const ZOOM_KEY = "lumen.zoom.v2";
 const PANEL_KEY = "lumen.panelWidth";
 const PANEL_DEFAULT = 420;
 const PANEL_MIN = 320;

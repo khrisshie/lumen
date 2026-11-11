@@ -60,6 +60,8 @@ type Props = {
 };
 
 const GUTTER = 48;
+/** What "100%" renders at: the size that used to be labelled 115%. */
+const BASE_SCALE = 1.15;
 
 export const PdfView = forwardRef<PdfViewHandle, Props>(function PdfView(
   { file, zoom, notes, autoMarks, captureMode, flashId, onLoad, onPageChange, onSelection, onCapture, onNoteClick },
@@ -71,7 +73,7 @@ export const PdfView = forwardRef<PdfViewHandle, Props>(function PdfView(
   const [containerWidth, setContainerWidth] = useState(800);
   const [visible, setVisible] = useState<Set<number>>(new Set([1, 2]));
 
-  const pageWidth = Math.round(Math.min(containerWidth - GUTTER, 880) * zoom);
+  const pageWidth = Math.round(Math.min(containerWidth - GUTTER, 880) * BASE_SCALE * zoom);
 
   useEffect(() => {
     const el = scroller.current;
